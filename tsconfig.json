@@ -1,40 +1,16 @@
 {
   "compilerOptions": {
-<<<<<<< HEAD
     "module": "commonjs",
-    "target": "es2019",
-    "lib": ["es2019"],
-    "moduleResolution": "node",
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
-    "strict": true,
-    "outDir": "dist",
-    "skipLibCheck": true
-  },
-  "include": ["src/**/*"],
-  "exclude": ["dist"]
-=======
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "resolvePackageJsonExports": true,
-    "esModuleInterop": true,
-    "isolatedModules": true,
     "declaration": true,
     "removeComments": true,
-    "emitDecoratorMetadata": true,
-    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,   
+    "experimentalDecorators": true,  
     "allowSyntheticDefaultImports": true,
-    "target": "ES2023",
+    "target": "es2021",
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
     "incremental": true,
-    "skipLibCheck": true,
-    "strictNullChecks": true,
-    "forceConsistentCasingInFileNames": true,
-    "noImplicitAny": false,
-    "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
+    "skipLibCheck": true
   }
->>>>>>> ba569f9554608f07ac5196036afd5b946e52a432
 }
