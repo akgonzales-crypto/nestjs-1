@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "name": "angel",
   "version": "1.0.0",
   "main": "dist/main.js",
@@ -13,6 +14,23 @@
   "dependencies": {
     "@nestjs/common": "^11.1.6",
     "@nestjs/config": "^4.0.2",
+=======
+  "name": "krissa",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node dist/main.js",
+    "build": "tsc",
+    "start:dev": "ts-node-dev --respawn --transpile-only src/main.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@nestjs/common": "^11.1.6",
+>>>>>>> 5d7923ab (Fix build script to use tsc)
     "@nestjs/core": "^11.1.6",
     "@nestjs/jwt": "^11.0.0",
     "@nestjs/passport": "^11.0.5",
@@ -27,13 +45,21 @@
     "rxjs": "^7.8.2"
   },
   "devDependencies": {
+<<<<<<< HEAD
+=======
+    "@nestjs/cli": "^11.0.12",
+>>>>>>> 5d7923ab (Fix build script to use tsc)
     "@types/node": "^24.5.2",
     "@types/passport-jwt": "^4.0.1",
     "ts-node-dev": "^2.0.0",
     "typescript": "^5.9.2"
+<<<<<<< HEAD
   },
   "engines": {
     "node": "22.x"
   },
   "startCommand": "npm run start"
+=======
+  }
+>>>>>>> 5d7923ab (Fix build script to use tsc)
 }

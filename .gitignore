@@ -20,4 +20,8 @@ Thumbs.db
 # Editor directories and files
 .idea/
 .vscode/
+<<<<<<< HEAD
 *.swp
+=======
+*.swp
+>>>>>>> 5d7923ab (Fix build script to use tsc)
