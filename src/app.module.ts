@@ -1,29 +1,18 @@
 import { Module } from '@nestjs/common';
-<<<<<<< HEAD
+import { ConfigModule } from '@nestjs/config';
+
 import { UsersModule } from './users/users.module';
 import { AuthModule } from './auth/auth.module';
 import { DatabaseModule } from './database/database.module';
-import { PositionsModule } from './positions/positions.module'; // 👈 MAKE SURE THIS IS HERE
+import { PositionsModule } from './positions/positions.module';
 
 @Module({
   imports: [
+    ConfigModule.forRoot({ isGlobal: true }), // <-- REQUIRED
     DatabaseModule,
     UsersModule,
     AuthModule,
-    PositionsModule, // 👈 AND THIS IS HERE
+    PositionsModule,
   ],
-  controllers: [],
-  providers: [],
 })
 export class AppModule {}
-=======
-import { AppController } from './app.controller';
-import { AppService } from './app.service';
-
-@Module({
-  imports: [],
-  controllers: [AppController],
-  providers: [AppService],
-})
-export class AppModule {}
->>>>>>> ba569f9554608f07ac5196036afd5b946e52a432

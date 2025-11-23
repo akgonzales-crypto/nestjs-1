@@ -1,19 +1,18 @@
 {
-  "name": "krissa",
+  "name": "angel",
   "version": "1.0.0",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node dist/main.js",
-    "build": "tsc",
-    "start:dev": "ts-node-dev --respawn --transpile-only src/main.ts"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "main": "dist/main.js",
   "description": "",
+  "license": "ISC",
+  "scripts": {
+    "start": "node dist/main.js",
+    "start:prod": "node dist/main.js",
+    "start:dev": "ts-node-dev --respawn --transpile-only src/main.ts",
+    "build": "tsc -p tsconfig.json"
+  },
   "dependencies": {
     "@nestjs/common": "^11.1.6",
+    "@nestjs/config": "^4.0.2",
     "@nestjs/core": "^11.1.6",
     "@nestjs/jwt": "^11.0.0",
     "@nestjs/passport": "^11.0.5",
@@ -27,12 +26,14 @@
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2"
   },
-    "devDependencies": {
-      "@nestjs/cli": "^11.0.12",
-      "@types/node": "^24.5.2",
-      "@types/passport-jwt": "^4.0.1",
-      "ts-node-dev": "^2.0.0",
-      "typescript": "^5.9.2"
-    }
-  }
-  
+  "devDependencies": {
+    "@types/node": "^24.5.2",
+    "@types/passport-jwt": "^4.0.1",
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.9.2"
+  },
+  "engines": {
+    "node": "22.x"
+  },
+  "startCommand": "npm run start"
+}

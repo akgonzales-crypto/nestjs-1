@@ -8,16 +8,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: 'mySuperSecretKey123', // 👈 MUST MATCH AUTH MODULE EXACTLY
+      secretOrKey: process.env.JWT_ACCESS_TOKEN_SECRET || 'access_secret',
     });
   }
 
   async validate(payload: any) {
-    // This adds the user info to the Request object (req.user)
-    return { 
-        id: payload.sub, 
-        username: payload.username, 
-        role: payload.role 
-    };
+    return { sub: payload.sub, username: payload.username, role: payload.role };
   }
 }
