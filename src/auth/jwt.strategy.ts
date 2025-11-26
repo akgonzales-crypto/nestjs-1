@@ -1,14 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { Strategy, ExtractJwt } from 'passport-jwt';
+import { ConfigService } from '@nestjs/config'; // <--- 1. Import this
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
-  constructor() {
+  // 2. Inject ConfigService
+  constructor(private configService: ConfigService) {
+    const secret = configService.get<string>('JWT_ACCESS_TOKEN_SECRET');
+    if (!secret) {
+      throw new Error("Missing JWT_ACCESS_TOKEN_SECRET in configuration");
+    }
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
       ignoreExpiration: false,
-      secretOrKey: process.env.JWT_ACCESS_TOKEN_SECRET || 'access_secret',
+      // 3. Use the retrieved secret (guaranteed to be a string)
+      secretOrKey: secret,
     });
   }
 

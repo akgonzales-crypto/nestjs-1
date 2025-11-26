@@ -20,7 +20,7 @@ export class PositionsService {
       VALUES (?, ?, ?, ?, ?)
     `;
 
-    const [result] = await this.pool().promise().execute<ResultSetHeader>(query, [
+    const [result] = await this.pool().execute<ResultSetHeader>(query, [
       position_code, 
       position_name, 
       userId, 
@@ -41,7 +41,7 @@ export class PositionsService {
 
   async getAll() {
     // If you want 'id' here too, we use an alias in SQL
-    const [rows] = await this.pool().promise().execute(`
+    const [rows] = await this.pool().execute(`
       SELECT 
         position_id, 
         position_code, 
@@ -55,7 +55,7 @@ export class PositionsService {
   }
 
   async getOne(id: number) {
-    const [rows] = await this.pool().promise().execute(`
+    const [rows] = await this.pool().execute(`
       SELECT 
         position_id, 
         position_code, 
@@ -91,12 +91,12 @@ export class PositionsService {
 
     const sql = `UPDATE positions SET ${fields.join(', ')} WHERE position_id = ?`;
     
-    await this.pool().promise().execute(sql, values);
+    await this.pool().execute(sql, values);
     return this.getOne(id);
   }
 
   async delete(id: number) {
-    const [res] = await this.pool().promise().execute<ResultSetHeader>('DELETE FROM positions WHERE position_id = ?', [id]);
+    const [res] = await this.pool().execute<ResultSetHeader>('DELETE FROM positions WHERE position_id = ?', [id]);
     return res.affectedRows > 0;
   }
 }

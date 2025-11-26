@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule, ConfigService } from '@nestjs/config'; // <--- 1. Import these
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
 import { UsersModule } from '../users/users.module';
@@ -10,9 +11,17 @@ import { JwtStrategy } from './jwt.strategy';
   imports: [
     UsersModule,
     PassportModule,
-    JwtModule.register({
-      secret: process.env.JWT_ACCESS_TOKEN_SECRET || 'access_secret',
-      signOptions: { expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || '15m' },
+    // 2. CHANGE: Use registerAsync instead of register
+    JwtModule.registerAsync({
+      imports: [ConfigModule],
+      inject: [ConfigService],
+      useFactory: async (configService: ConfigService) => ({
+        // 3. Now we safely get the secret from the loaded config
+        secret: configService.get<string>('JWT_ACCESS_TOKEN_SECRET'),
+        signOptions: { 
+            expiresIn: configService.get<string>('ACCESS_TOKEN_EXPIRES_IN') || '15m' 
+        },
+      }),
     }),
   ],
   providers: [AuthService, JwtStrategy],

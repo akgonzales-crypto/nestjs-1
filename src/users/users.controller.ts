@@ -10,6 +10,8 @@ import {
   UseGuards,
   NotFoundException,
   BadRequestException,
+  InternalServerErrorException, // Added this just in case you want to throw specific errors
+  HttpException,
 } from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
@@ -36,11 +38,31 @@ export class UsersController {
   // Public registration
   @Post('register')
   async register(@Body() body: RegisterUserDto) {
-    const { username, password, email } = body;
-    if (!username || !password || !email) {
-      throw new BadRequestException('username, password, and email are required');
+    try {
+      const { username, password, email } = body;
+      
+      if (!username || !password || !email) {
+        throw new BadRequestException('username, password, and email are required');
+      }
+
+      // ADDED: await is necessary here to catch the error locally
+      return await this.usersService.createUser(username, password, email);
+    } catch (error: unknown) {
+      // --- DEBUGGING LOGS ---
+      console.error("=====================================");
+      console.error("ERROR IN REGISTER CONTROLLER:");
+      console.error(error);
+      console.error("=====================================");
+      
+      // If the error is already an HttpException (like BadRequest), rethrow it
+      if (error instanceof HttpException) {
+        throw error;
+      }
+      
+      // Otherwise, safely extract a message and throw internal server error so NestJS knows something went wrong
+      const message = error instanceof Error ? error.message : String(error);
+      throw new InternalServerErrorException(message);
     }
-    return this.usersService.createUser(username, password, email);
   }
 
   // Protected routes
