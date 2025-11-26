@@ -1,37 +1,79 @@
-import { Controller, Get, Post, Put, Delete, Body, Param, UseGuards, Request } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  Post,
+  Put,
+  Delete,
+  Body,
+  Req,
+  Param,
+  UseGuards,
+  NotFoundException,
+  BadRequestException,
+} from '@nestjs/common';
 import { UsersService } from './users.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { Request } from 'express';
+
+// DTOs
+interface RegisterUserDto {
+  username: string;
+  password: string;
+  email: string;
+}
+
+interface UpdateUserDto {
+  username?: string;
+  password?: string;
+  email?: string;
+  role?: string;
+}
 
 @Controller('users')
 export class UsersController {
-    constructor(private usersService: UsersService) {}
+  constructor(private usersService: UsersService) {}
 
-    @UseGuards(JwtAuthGuard)
-    @Get()
-    async getAll() {
-        return this.usersService.getAll();
+  // Public registration
+  @Post('register')
+  async register(@Body() body: RegisterUserDto) {
+    const { username, password, email } = body;
+    if (!username || !password || !email) {
+      throw new BadRequestException('username, password, and email are required');
     }
+    return this.usersService.createUser(username, password, email);
+  }
 
-    @UseGuards(JwtAuthGuard)
-    @Get(':id')
-    async getOne(@Param('id') id: string) {
-        return this.usersService.findById(+id);
-    }
-    
-    @Post()
-    async create(@Body() body: { username: string; password: string, email:string }) {
-        return this.usersService.createUser(body.username, body.password, body.email);
-    }
+  // Protected routes
+  @UseGuards(JwtAuthGuard)
+  @Get()
+  async getAllUsers() {
+    return this.usersService.getAll();
+  }
 
-    @UseGuards(JwtAuthGuard)
-    @Put(':id')
-    async update(@Param('id') id: string, @Body() body: any) {
-        return this.usersService.updateUser(+id, body);
-    }
+  @UseGuards(JwtAuthGuard)
+  @Get('profile')
+  getProfile(@Req() req: Request & { user: any }) {
+    return req.user;
+  }
 
-    @UseGuards(JwtAuthGuard)
-    @Delete(':id')
-    async remove(@Param('id') id: string) {
-        return this.usersService.deleteUser(+id);
-    }
+  @UseGuards(JwtAuthGuard)
+  @Get(':id')
+  async getUserById(@Param('id') id: string) {
+    const user = await this.usersService.findById(Number(id));
+    if (!user) throw new NotFoundException(`User ${id} not found`);
+    return user;
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Put(':id')
+  async updateUser(@Param('id') id: string, @Body() body: UpdateUserDto) {
+    return this.usersService.updateUser(Number(id), body);
+  }
+
+  @UseGuards(JwtAuthGuard)
+  @Delete(':id')
+  async deleteUser(@Param('id') id: string) {
+    await this.usersService.deleteUser(Number(id));
+    return { message: `User ${id} deleted successfully` };
+  }
 }

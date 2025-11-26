@@ -1,5 +1,5 @@
-import { Injectable } from '@nestjs/common';
-import { createPool, Pool } from 'mysql2/promise';
+import { Injectable } from "@nestjs/common";
+import { Pool, createPool } from "mysql2";
 
 @Injectable()
 export class DatabaseService {
@@ -7,12 +7,14 @@ export class DatabaseService {
 
   constructor() {
     this.pool = createPool({
-      host: process.env.DB_HOST,
+      host: process.env.DB_HOST,           // No hardcoding
       user: process.env.DB_USER,
-      password: process.env.DB_PASSWORD,   // <-- MUST HAVE
-      database: process.env.DB_DATABASE,
+      password: process.env.DB_PASSWORD,   // No hardcoding
+      database: process.env.DB_NAME,
       port: Number(process.env.DB_PORT),
-      ssl: { rejectUnauthorized: false },  // <-- required for Aiven
+      ssl: { rejectUnauthorized: false },  // Keep this for Aiven
+      waitForConnections: true,
+      connectionLimit: 10,
     });
   }
 

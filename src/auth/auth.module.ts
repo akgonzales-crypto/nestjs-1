@@ -7,15 +7,16 @@ import { PassportModule } from '@nestjs/passport';
 import { JwtStrategy } from './jwt.strategy';
 
 @Module({
-    imports: [
-        UsersModule, 
-        PassportModule,
-        JwtModule.register({
-            secret: process.env.JWT_ACCESS_TOKEN_SECRET || 'access_secret',
-            signOptions: { expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || '900s' },
-        }),
-    ],
-    providers: [AuthService, JwtStrategy],
-    controllers: [AuthController],
+  imports: [
+    UsersModule,
+    PassportModule,
+    JwtModule.register({
+      secret: process.env.JWT_ACCESS_TOKEN_SECRET || 'access_secret',
+      signOptions: { expiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || '15m' },
+    }),
+  ],
+  providers: [AuthService, JwtStrategy],
+  controllers: [AuthController],
+  exports: [AuthService, JwtModule],
 })
 export class AuthModule {}
